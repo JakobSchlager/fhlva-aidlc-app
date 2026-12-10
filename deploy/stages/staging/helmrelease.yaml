@@ -50,7 +50,7 @@ spec:
       image:
         repository: ghcr.io/jakobschlager/beer-tracking-service
         pullPolicy: IfNotPresent
-        tag: v4
+        tag: v5
       env:
         FEATURE_ENTRY_DAY_TOTALS: "true"
     health-notification-service:
