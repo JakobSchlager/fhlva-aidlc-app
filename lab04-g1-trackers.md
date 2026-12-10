@@ -1,6 +1,6 @@
 # What did we manage to do during the lab?
-* Jakob Schlager: 
-* Stefan Kastenhofer:  
+* Jakob Schlager: Errors with CRLF and LF; Helm could not fetch postgreSQL; After that everything worked
+* Stefan Kastenhofer: Errors with CRLF and LF; docker killed itself around 20 min after build start, after restart; docker quality gate service did not start successfully, because the timeout limit was to low; Then rerun was successful, and tests did run
 * Pascal Stadler: First setup run failed - rerun succeeded ; Run all tests
 
 ## Issues
