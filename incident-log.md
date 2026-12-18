@@ -3,15 +3,20 @@ INCIDENT RECORD — group: Trackers   phase: 01
 IC: Pascal Stadler   OL: Jakob Schlager   CL + scribe: Stefan Kastenhofer
 
 STATUS SUMMARY (top of the page, keep current; this is the handover)
-  1. What is wrong, in one sentence:
-  2. Who is affected, since when (incident time):
-  3. What we think is happening (and how sure we are):
-  4. What we have changed so far, and what happened:
-  5. What we are doing next, who owns it, and when the next update is due:
+  1. What is wrong, in one sentence: RESponse Time and failed slos failed; restart loop; 
+  2. Who is affected, since when (incident time): all services (at our tracker service the db calls)
+  3. What we think is happening (and how sure we are): Select calls to db take to long, because 20 calls per request
+  4. What we have changed so far, and what happened: scaled db, nothing happened
+  5. What we are doing next, who owns it, and when the next update is due: check last changes; team trackers; asap
 
 LOG   (incident time | what was seen / said / tried | result)
   14:03 | inject slide "T_ · Phase 1 · 14:03" opened |
-  hh:mm | theory: ...                  | tested by ... -> confirmed / refuted
+  14:03 | theory: not cpu                   | tested by  -> confirmed 14:08
+  14:08 | theory: db is problem (20 select in trace) 
+  14:09 | commander bridge -> overall incident manager: Pascal Stadler(trackers)
+  14:13 | update sent to CTO: requests langsam, alle services betroffen, es failen requests |
+  14:13 | mitigation PROPOSED: DB scaling      | announced on the bridge: yes, at 14:13
+  hh:mm | theory:    | tested by ... -> confirmed / refuted
   hh:mm | mitigation PROPOSED: ...      | announced on the bridge: yes/no, at hh:mm
   hh:mm | outcome slide opened at hh:mm | what it showed:
   hh:mm | update sent to (CTO / campaign manager): ... |
