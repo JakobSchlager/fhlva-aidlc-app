@@ -73,11 +73,20 @@ STATUS SUMMARY (top of the page, keep current; this is the handover)
 
 LOG   (incident time | what was seen / said / tried | result)
   14:03 | inject slide "T_ · Phase 1 · 14:03" opened |
-  hh:mm | theory: ...                  | tested by ... -> confirmed / refuted
-  hh:mm | mitigation PROPOSED: ...      | announced on the bridge: yes/no, at hh:mm
-  hh:mm | outcome slide opened at hh:mm | what it showed:
-  hh:mm | update sent to (CTO / campaign manager): ... |
-  hh:mm | hint requested: 1 / 2 / 3     |
+  14:03 | theory: not cpu                   | tested by  -> confirmed 14:08
+  14:08 | theory: db is problem (20 select in trace) 
+  14:09 | commander bridge -> overall incident manager: Pascal Stadler(trackers)
+  14:13 | update sent to CTO: requests langsam, alle services betroffen, es failen requests |
+  14:13 | mitigation PROPOSED: DB scaling      | announced on the bridge: yes, at 14:13
+  14:18 | mitigation: POD scaling -> No, as db is bottleneck (Assumption it would get worse by scaling) | announced on the bridge: no, as not doing it
+  14:23 | Marketing wants push at 15:00 -> Decision No - Verschieben -   | As we would assume more user would make it worse
+  14:23 | mitigation PROPOSED: Disable FF 'FEATURE_ENTRY_DAYS_TOTAL', assumption: Reduces DB load      | announced on the bridge: yes, at 14:23 (Not done until 14:29)
+  14:28 | mitigation PROPOSED: Rollback application,      | input on the bridge from CTO: no, at 14:28 
+  14:29 | Toggled FF 'FEATURE_ENTRY_DAYS_TOTAL' | Outcome: Service again healthy (after T+6)
+  14:29 |  Joint bridge | no communication to individual bridges
+  14:33 |  Handover
+  14:45 | update sent to (CTO / campaign manager): Relevanz der Feature flags für Marketing Push. Muss das jetzt umgesetzt werden oder werden die Code Changes auf kommende Woche verschoben? |
+  14:45 | outcome slide opened at 14:29 | what it showed: Switch the three feature flags off by configuration commit (GitOps).
 
 BRIDGE NOTES  (what the other groups see, what was agreed, who is overall IC)
 
