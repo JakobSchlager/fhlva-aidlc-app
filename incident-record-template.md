@@ -1,12 +1,12 @@
 # Lab 5 — Incident Record and Post-Mortem Template
 
 
----
+
 
 ## Part 1 — Incident record (one document per table, kept by whoever is scribe)
 
 ```
-INCIDENT RECORD — group: ____________   phase: __
+INCIDENT RECORD — group: Trackers   phase: 01
 IC: ____   OL: ____   CL + scribe: ____            (change at each rotation, write the incident time)
 
 STATUS SUMMARY (top of the page, keep current; this is the handover)
