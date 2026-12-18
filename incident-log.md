@@ -93,6 +93,7 @@ LOG   (incident time | what was seen / said / tried | result)
   14:45 | outcome slide opened at 14:29 | what it showed: Switch the three feature flags off by configuration commit (GitOps).
 
 BRIDGE NOTES  (what the other groups see, what was agreed, who is overall IC)
+  Die 3 feature flags (außer password hash) sollen deaktiviert werden, hat irgendein Team etwas dagegen? Relevanz der Feature flags für Marketing Push. Muss das jetzt umgesetzt werden oder werden die Code Changes auf kommende Woche verschoben?
   
 
 OPEN QUESTIONS  (anything you could not answer — these become action items)
