@@ -56,7 +56,11 @@ LOG   (incident time | what was seen / said / tried | result)
 
 
 BRIDGE NOTES  (what the other groups see, what was agreed, who is overall IC)
-
+  Overall IC: Jakob Schlager
+  The other groups identified that the used image is "latest", i.e. a rollback is not easy.
+  Furthermore, the password hash feature flag was identified as a potential problem. However, other teams also noticed that turning this flag off could lead to issues (i.e. incompatible hashing -> users are locked out if the old system is switched on again.).
+  In the frontend / Kubernetes team the CPU hit limits. However, scaling this was determined to not be a reasonable action.
+  
 OPEN QUESTIONS  (anything you could not answer — these become action items)
 
 ---
@@ -89,5 +93,6 @@ LOG   (incident time | what was seen / said / tried | result)
   14:45 | outcome slide opened at 14:29 | what it showed: Switch the three feature flags off by configuration commit (GitOps).
 
 BRIDGE NOTES  (what the other groups see, what was agreed, who is overall IC)
+  
 
 OPEN QUESTIONS  (anything you could not answer — these become action items)
