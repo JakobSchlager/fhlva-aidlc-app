@@ -23,6 +23,7 @@ LOG   (incident time | what was seen / said / tried | result)
   hh:mm | hint requested: 1 / 2 / 3     |
 
 BRIDGE NOTES  (what the other groups see, what was agreed, who is overall IC)
+Overall IC: Pascal Stadler - All see failing requests / timeouts - No more logins / register by auth service
 
 OPEN QUESTIONS  (anything you could not answer — these become action items)
 
@@ -32,19 +33,27 @@ INCIDENT RECORD — group: Trackers   phase: 02
 IC: Jakob Schlager   OL: Stefan Kastenhofer   CL + scribe: Pascal Stadler
 
 STATUS SUMMARY (top of the page, keep current; this is the handover)
-  1. What is wrong, in one sentence:
-  2. Who is affected, since when (incident time):
-  3. What we think is happening (and how sure we are):
-  4. What we have changed so far, and what happened:
-  5. What we are doing next, who owns it, and when the next update is due:
+  1. What is wrong, in one sentence: Seem liked it was caused by FF - Service seems to be recoverd
+  2. Who is affected, since when (incident time): Users (primarily get requests) from 14:03 - 14:35 -> Then healthy again
+  3. What we think is happening (and how sure we are): Pretty sure caused by FF
+  4. What we have changed so far, and what happened: Scaled DB - No effect ; Disabled FF
+  5. What we are doing next, who owns it, and when the next update is due: Service currently healthy - Observing
 
 LOG   (incident time | what was seen / said / tried | result)
   14:03 | inject slide "T_ · Phase 1 · 14:03" opened |
-  hh:mm | theory: ...                  | tested by ... -> confirmed / refuted
-  hh:mm | mitigation PROPOSED: ...      | announced on the bridge: yes/no, at hh:mm
-  hh:mm | outcome slide opened at hh:mm | what it showed:
-  hh:mm | update sent to (CTO / campaign manager): ... |
-  hh:mm | hint requested: 1 / 2 / 3     |
+  14:03 | theory: not cpu                   | tested by  -> confirmed 14:08
+  14:08 | theory: db is problem (20 select in trace) 
+  14:09 | commander bridge -> overall incident manager: Pascal Stadler(trackers)
+  14:13 | update sent to CTO: requests langsam, alle services betroffen, es failen requests |
+  14:13 | mitigation PROPOSED: DB scaling      | announced on the bridge: yes, at 14:13
+  14:18 | mitigation: POD scaling -> No, as db is bottleneck (Assumption it would get worse by scaling) | announced on the bridge: no, as not doing it
+  14:23 | Marketing wants push at 15:00 -> Decision No - Verschieben -   | As we would assume more user would make it worse
+  14:23 | mitigation PROPOSED: Disable FF 'FEATURE_ENTRY_DAYS_TOTAL', assumption: Reduces DB load      | announced on the bridge: yes, at 14:23 (Not done until 14:29)
+  14:28 | mitigation PROPOSED: Rollback application,      | input on the bridge from CTO: no, at 14:28 
+  14:29 | Toggled FF 'FEATURE_ENTRY_DAYS_TOTAL' | Outcome: Service again healthy (after T+6)
+  14:29 |  Joint bridge | no communication to individual bridges
+  14:33 |  Handover
+
 
 BRIDGE NOTES  (what the other groups see, what was agreed, who is overall IC)
 
